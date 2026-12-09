@@ -31,12 +31,16 @@ function loadInfo(){
 /* ---------- محطات ٤٣ Loading ---------- */
 var ST0=[
  {id:'s1',w:1,date:'2026-12-04',ic:'✈️',n:'وضع طيران',v:'فَادْخُلْ إِلَى مِخْدَعِكَ وَأَغْلِقْ بَابَكَ',vr:'مت ٦:٦',g:'',sm:'',q:[],gm:[],f:[]},
- {id:'s2',w:2,date:'2026-12-11',ic:'📶',n:'إشارة قوية',v:'لِيَكُنْ لِي كَقَوْلِكَ',vr:'لو ١:٣٨',g:'أبونا فيلمون نجدي',sm:'',q:[],gm:[],f:[]},
+ {id:'s2',w:2,date:'2026-12-11',ic:'📶',n:'إشارة قوية',v:'لِيَكُنْ لِي كَقَوْلِكَ',vr:'لو ١:٣٨',g:'أبونا فلتاؤس',sm:'',q:[],gm:[],f:[]},
  {id:'s3',w:3,date:'2026-12-18',ic:'📡',n:'بث مباشر',v:'',vr:'',g:'',sm:'',q:[],gm:[],f:[]},
  {id:'s4',w:4,date:'2026-12-25',ic:'🔄',n:'إعادة ضبط المصنع',v:'',vr:'',g:'أبونا إيساك روؤف',sm:'',q:[],gm:[],f:[]},
  {id:'s5',w:5,date:'2027-01-01',ic:'🎁',n:'تم التحديث',v:'',vr:'',g:'',sm:'',q:[],gm:[],f:[]}
 ];
-function stations(){return L('st43',ST0)}
+function stations(){
+  var a=L('st43',ST0);
+  a.forEach(function(x){if(x.g==='أبونا فيلمون نجدي')x.g='أبونا فلتاؤس'});
+  return a;
+}
 function stById(id){return stations().filter(function(x){return x.id===id})[0]}
 function curStation(){var t=today(),a=stations().slice().sort(function(x,y){return x.date<y.date?-1:1});return a.filter(function(x){return x.date>=t})[0]||a[a.length-1]}
 
@@ -54,8 +58,27 @@ function planTpl(){
     {id:uid(),t:'7:20',n:'إعلانات وختام',w:'',m:10,f:[]}
   ]}
 }
+var SEEDP={
+ '2026-12-11':[
+  {t:'6:00',n:'ترانيم',w:'شكيم',m:20},
+  {t:'6:20',n:'صلاة وتمجيد',w:'شكيم',m:20},
+  {t:'6:40',n:'فقرة طقسية «ثيؤطوكس»',w:'أبرام ناصف',m:10},
+  {t:'6:50',n:'تحفيظ ثيؤطوكسية الجمعة',w:'شكيم عاطف',m:10},
+  {t:'7:00',n:'دراسة رسالة فيلبي',w:'بيشوي مهاود',m:10},
+  {t:'7:10',n:'لعبة / تحدي',w:'حنا سمير',m:10},
+  {t:'7:20',n:'العظة «إشارة قوية»',w:'أبونا فلتاؤس',m:30}
+ ]
+};
 function plans(){return L('plans',{})}
-function planFor(d){var p=plans();if(!p[d]){p[d]=planTpl();S('plans',p)}return p[d]}
+function planFor(d){
+  var p=plans(),s=SEEDP[d];
+  if(s&&(!p[d]||p[d].tpl)){
+    p[d]={tpl:false,items:s.map(function(x){return {id:uid(),t:x.t,n:x.n,w:x.w,m:x.m,f:[]}})};
+    S('plans',p);return p[d];
+  }
+  if(!p[d]){p[d]=planTpl();S('plans',p)}
+  return p[d];
+}
 function savePlan(d,o){var p=plans();p[d]=o;S('plans',p)}
 function myName(){return L('me','')}
 function myNameBtn(){
