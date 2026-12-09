@@ -459,7 +459,7 @@ window.MTG={
 
 /* ---------- الربط بالتاب الجديد ---------- */
 try{
-  tabs.push(['mtg','🗓️','الاجتماع']);
+  tabs.splice(1,0,['mtg','🗓️','الاجتماع']);
   var _r0=render0;
   render0=function(){
     if(cur==='mtg'){
