@@ -9,6 +9,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){re
 var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
 var uid=function(){return Math.random().toString(36).slice(2,9)};
 var M={sub:null,x:null,y:null};   // حالة شاشات الاجتماع
+var BUILD='v4 · ٩ ديسمبر ١٠:٤٠ م';
 
 /* ---------- التواريخ ---------- */
 var DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -103,6 +104,14 @@ function attOn(d){return att2()[d]||{}}
 function setAtt(d,kidId,on){var a=att2();a[d]=a[d]||{};if(on)a[d][kidId]=1;else delete a[d][kidId];S('att2',a)}
 function grpAttPct(g,date){var ks=grpKids(g.id);if(!ks.length)return 0;var A=attOn(date),n=0;ks.forEach(function(k){if(A[k.id])n++});return Math.round(n/ks.length*100)}
 
+function stamp(){
+  if(document.getElementById('bstamp'))return;
+  var d=document.createElement('div');
+  d.id='bstamp';d.textContent=BUILD;
+  d.setAttribute('style','position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));left:8px;background:#8a5a2b;color:#fff;font-size:10px;padding:2px 8px;border-radius:9px;opacity:.9;z-index:50;pointer-events:none;font-family:inherit');
+  document.body.appendChild(d);
+}
+
 /* ---------- شاشة الاجتماع (الرئيسية) ---------- */
 function hub(){
   var li=loadInfo(), cs=curStation(), nf=nextFriday();
@@ -119,7 +128,7 @@ function hub(){
          ['card','🎟️','الحضور والكارت','كارت المخدوم وتسجيل بكود']];
   h+='<div class="grid">'+T.map(function(x){return '<button class="tile" onclick="MTG.go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>';
   h+=myNameBtn();
-  h+='<p class="note">كل البيانات على موبايلك بس · اضغط 🗓️ تحت</p>';
+  h+='<p class="note">كل البيانات على موبايلك بس · اضغط 🗓️ تحت<br>نسخة '+BUILD+'</p>';
   $('#m').innerHTML=h;
 }
 
@@ -505,6 +514,7 @@ try{
   };
   var _go=go;
   go=function(t){M.sub=null;M.x=null;M.y=null;HIST=[];_go(t)};
+  stamp();
   if(typeof render==='function')render();
 }catch(e){console.warn('MTG patch failed',e)}
 
